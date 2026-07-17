@@ -1,0 +1,124 @@
+/* ============================================================================
+   GrowthPoint デモモック - デザイントークン
+   出典: Nexus/Nexus/ui-lib-src/src/foundation/_variables.scss を写経
+   （このリポジトリのチェックアウトにはui-libのビルド成果物が無いため、
+   　design-system.md と実ソースを基に手書きで再構築している）
+   ========================================================================== */
+:root {
+  /* === Base Unit === */
+  --ui-lib-rem: 16px;
+
+  /* === Colors: ベース === */
+  --ui-lib-color-black: #000000;
+  --ui-lib-color-dark-gray: #454545;
+  --ui-lib-color-gray: #666666;
+  --ui-lib-color-placeholder: #B1B1B1;
+  --ui-lib-color-border: #D1D1D1;
+  --ui-lib-color-disable: #F1F1F1;
+  --ui-lib-color-white: #ffffff;
+
+  /* === Colors: ブランド(紫) === */
+  --ui-lib-color-primary: #5D3CFF;
+  --ui-lib-color-primary-focus: #3E2DD5;
+  --ui-lib-color-vivid-violet: #9D3CFF;
+  --ui-lib-color-middle-violet: #E5E4FF;
+  --ui-lib-color-light-violet: #EFEFFF;
+  --ui-lib-color-bg-violet: #F8F8FC;
+
+  /* === Colors: 状態 === */
+  --ui-lib-color-attention: #FFCC53;
+  --ui-lib-color-caution: #FFB20C;
+  --ui-lib-color-error: #F70A0A;
+  --ui-lib-color-error-focus: #D10A0A;
+  --ui-lib-color-success: #07C847;
+  --ui-lib-color-bg-red: #FFEFEF;
+  --ui-lib-color-bg-green: #EAFFF1;
+  --ui-lib-color-bg-caution: #FFFDED;
+  --ui-lib-color-date-sat: #2A71FF;
+  --ui-lib-color-date-sun: #FA0D4C;
+  --ui-lib-color-orange: #FF9012;
+  --ui-lib-color-yellow: #FFCC00;
+  --ui-lib-color-ranking-gold: #FFBB00;
+  --ui-lib-color-ranking-silver: #CACACA;
+  --ui-lib-color-ranking-bronze: #A18C65;
+
+  /* === Learning Highlight (グラデーション) === */
+  --ui-lib-learning-highlight-gradient-purple: linear-gradient(104.29deg, #5D3CFF 3.62%, #9A3CFF 100%);
+  --ui-lib-learning-highlight-gradient-blue: linear-gradient(104.29deg, #2A71FF 3.62%, #07B5C8 100%);
+  --ui-lib-learning-highlight-gradient-green: linear-gradient(104.29deg, #07B5C8 3.62%, #07C847 100%);
+  --ui-lib-learning-highlight-gradient-red: linear-gradient(105.05deg, #FF0077 0%, #FF9012 100%);
+  --ui-lib-learning-highlight-shadow-purple: 0 0 8px rgba(56, 42, 255, 0.5);
+  --ui-lib-learning-highlight-shadow-blue: 0 0 8px rgba(15, 121, 198, 0.5);
+  --ui-lib-learning-highlight-shadow-green: 0 0 8px rgba(0, 202, 124, 0.5);
+  --ui-lib-learning-highlight-shadow-red: 0 0 8px rgba(255, 0, 0, 0.5);
+
+  /* === アイコンフィルタ（黒SVGを色付けする） === */
+  --ui-lib-icon-filter-primary: brightness(0) saturate(100%) invert(22%) sepia(86%) saturate(3117%) hue-rotate(241deg) brightness(99%) contrast(101%);
+  --ui-lib-icon-filter-white: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(353deg) brightness(103%) contrast(101%);
+  --ui-lib-icon-filter-success: brightness(0) saturate(100%) invert(49%) sepia(87%) saturate(468%) hue-rotate(87deg) brightness(97%) contrast(97%);
+  --ui-lib-icon-filter-error: brightness(0) saturate(100%) invert(29%) sepia(64%) saturate(2233%) hue-rotate(346deg) brightness(92%) contrast(102%);
+  --ui-lib-icon-filter-gray: brightness(0) saturate(100%) invert(46%);
+
+  /* === コンテンツ種別カラー === */
+  --ui-lib-color-video-bg: #ddf9da;
+  --ui-lib-color-video-fg: #109c06;
+  --ui-lib-color-reading-bg: #f5e0ba;
+  --ui-lib-color-reading-fg: #9a7900;
+  --ui-lib-color-test-bg: #e4ecff;
+  --ui-lib-color-test-fg: #0c4dda;
+  --ui-lib-color-training-bg: #f1e6ff;
+  --ui-lib-color-training-fg: #8231e6;
+  --ui-lib-color-survey-bg: #ffe0f1;
+  --ui-lib-color-survey-fg: #c6137b;
+  --ui-lib-color-download-bg: #ffe7de;
+  --ui-lib-color-download-fg: #ff4501;
+  --ui-lib-color-upload-bg: #fff0b6;
+  --ui-lib-color-upload-fg: #ef9700;
+
+  /* === フォント === */
+  --ui-lib-font-family-base: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  --ui-lib-font-family-mono: 'Roboto Mono', monospace;
+  --ui-lib-font-family-number: 'Lato', sans-serif;
+
+  --ui-lib-font-weight-regular: 400;
+  --ui-lib-font-weight-medium: 500;
+  --ui-lib-font-weight-bold: 700;
+
+  --ui-lib-font-size-xxs: 12px;
+  --ui-lib-font-size-xs: 12px;
+  --ui-lib-font-size-sm: 14px;
+  --ui-lib-font-size-md: 16px;
+  --ui-lib-font-size-lg: 18px;
+  --ui-lib-font-size-xl: 20px;
+  --ui-lib-font-size-xxl: 24px;
+
+  --ui-lib-line-height-base: 1.5;
+  --ui-lib-line-height-heading: 1.3;
+
+  /* === 余白（4の倍数） === */
+  --ui-lib-space-1: 4px;
+  --ui-lib-space-2: 8px;
+  --ui-lib-space-3: 12px;
+  --ui-lib-space-4: 16px;
+  --ui-lib-space-5: 24px;
+  --ui-lib-space-6: 32px;
+
+  /* === 角丸 === */
+  --ui-lib-radius-xs: 2px;
+  --ui-lib-radius-sm: 4px;
+  --ui-lib-radius-md: 8px;
+  --ui-lib-radius-lg: 16px;
+
+  /* === 影 === */
+  --ui-lib-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --ui-lib-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.12);
+  --ui-lib-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.18);
+  --ui-lib-shadow-menu: 0 0 8px rgba(167, 193, 244, 0.25);
+  --ui-lib-shadow-menu-active: 0 0 8px rgba(56, 42, 255, 0.5);
+  --ui-lib-shadow-soft-violet: 0 0 8px rgba(159, 156, 205, 0.5);
+
+  /* === ブレークポイント（今回は商談PC画面幅前提のため未使用） === */
+  --ui-lib-breakpoint-sm: 600px;
+  --ui-lib-breakpoint-md: 960px;
+  --ui-lib-breakpoint-lg: 1280px;
+}
