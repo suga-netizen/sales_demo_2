@@ -16,7 +16,7 @@
     { menuKey: "delivery", icon: "edit-document", label: "教育計画を立てる", route: "delivery-list" },
     { menuKey: "delivery-history", icon: "book-2", label: "配信を管理する", route: "delivery-history-top" },
     { menuKey: "org-history", icon: "group", label: "組織の学習履歴", route: "org-learning-history" },
-    { menuKey: "master-user", icon: "person", label: "ユーザー管理", route: null },
+    { menuKey: "master-user", icon: "person", label: "ユーザー管理", route: "user-list" },
     { menuKey: "master-dept", icon: "data-table", label: "部門管理", route: null },
     { menuKey: "message", icon: "message", label: "メッセージ", route: null },
     { menuKey: "settings", icon: "settings", label: "アカウント設定", route: null }
@@ -83,7 +83,7 @@
         window.location.hash = "#/" + btn.getAttribute("data-nav-route");
       });
     });
-    // 未実装メニュー（メッセージ・アカウント設定・ユーザー管理・部門管理）はクリックしても何も起きない
+    // 未実装メニュー（メッセージ・アカウント設定・部門管理）はクリックしても何も起きない
     rootEl.querySelectorAll("[data-nav-noop]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         /* このデモには含まれない画面のため何もしない */

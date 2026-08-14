@@ -28,6 +28,8 @@
 
     var isTest = meta.type === "テスト";
     var isTraining = meta.type === "研修";
+    // アンケートは、受講状況とは別に「回答結果」画面を持つ
+    var hasSurvey = meta.type === "アンケート" && data.hasSurveyResult(sectionId);
     var summary = data.getContentStatusSummary(groupId, sectionId);
     var allUsers = data.getContentStatusUsers(groupId, sectionId);
 
@@ -44,6 +46,15 @@
       '<span class="ui-lib-tag ui-lib-tag--contents ' + util.contentTypeTagClass(meta.type) + '">' + util.escapeHtml(meta.type) + '</span>' +
       '<p class="ui-lib-course-card-accordion__title">' + util.escapeHtml(meta.name) + '</p>' +
       '</div>' +
+      // アンケート／テストは、この位置に「全体結果を見る」が出る（本番ビューと同じ）
+      (hasSurvey
+        ? '<div class="ui-lib-panel__actions">' +
+          '<button type="button" class="ui-lib-button ui-lib-button--secondary ui-lib-button--sm" data-demo-id="content-status-detail-survey-result">' +
+          '<span class="ui-lib-button__icon ui-lib-icon ui-lib-icon--arrow-forward" aria-hidden="true"></span>' +
+          '<span class="ui-lib-button__label">全体結果を見る</span>' +
+          '</button>' +
+          '</div>'
+        : "") +
       '</div>' +
       '<div class="ui-lib-group ui-lib-group--horizontal ui-lib-group--field-view-inline">' +
       '<div class="ui-lib-field-view"><div class="ui-lib-field-view__label">配信グループ</div><div class="ui-lib-field-view__value">' + util.escapeHtml(group.name) + '</div></div>' +
@@ -89,7 +100,10 @@
       '<div class="ui-lib-panel__header">' +
       '<p class="ui-lib-learning-status-summary__title">受講対象のユーザー</p>' +
       '<div class="ui-lib-panel__actions">' +
-      '<label class="ui-lib-checkbox"><input type="checkbox" class="ui-lib-checkbox__input" data-demo-id="content-status-detail-only-delayed"><span class="ui-lib-checkbox__box"></span><span class="ui-lib-checkbox__label">遅延者のみを表示する</span></label>' +
+      // data-demo-id はラベル側に付ける。チェックボックスの<input>は
+      // opacity:0 / pointer-events:none で見えないため、そこをハイライトすると
+      // 何もない場所に枠が出てしまう（ストーリーレイヤーの対象は見える要素にする）。
+      '<label class="ui-lib-checkbox" data-demo-id="content-status-detail-only-delayed"><input type="checkbox" class="ui-lib-checkbox__input" data-demo-id="content-status-detail-only-delayed-input"><span class="ui-lib-checkbox__box"></span><span class="ui-lib-checkbox__label">遅延者のみを表示する</span></label>' +
       '</div>' +
       '</div>' +
       '<div class="ui-lib-table-wrapper">' +
@@ -117,7 +131,7 @@
     util.applyLearningStatusSummary(ringEl, [summary.completedRate, summary.inProgressRate, summary.notStartedRate, 0, 0]);
 
     var usersBody = container.querySelector('[data-demo-id="content-status-detail-users-body"]');
-    var onlyDelayedInput = container.querySelector('[data-demo-id="content-status-detail-only-delayed"]');
+    var onlyDelayedInput = container.querySelector('[data-demo-id="content-status-detail-only-delayed-input"]');
 
     function renderUsers() {
       var onlyDelayed = onlyDelayedInput.checked;
@@ -144,6 +158,13 @@
     }
 
     onlyDelayedInput.addEventListener("change", renderUsers);
+    var surveyBtn = container.querySelector('[data-demo-id="content-status-detail-survey-result"]');
+    if (surveyBtn) {
+      surveyBtn.addEventListener("click", function () {
+        sessionStorage.setItem("gpmock_survey_section_id", String(sectionId));
+        window.GPMock.router.go("survey-result");
+      });
+    }
     container.querySelector('[data-demo-id="content-status-detail-back"]').addEventListener("click", function () {
       window.GPMock.router.go("delivery-history-detail");
     });

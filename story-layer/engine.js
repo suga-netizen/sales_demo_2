@@ -13,6 +13,9 @@
  *   presetState        : { sessionStorageキー: 値 } を、画面を表示する前に必ず適用する
  *   requiresClickFirst : 開いておくべきモーダルの「開くボタン」のdata-demo-id。
  *                         毎回、ハイライトを解決する直前に（安全に）クリックし直す
+ *   requiresVisible    : すでにこの要素が見えていれば requiresClickFirst を押さない。
+ *                         押すたびに開閉が入れ替わるトグル（ドロップダウン等）を
+ *                         二度押しして閉じてしまうのを防ぐ
  * これにより「次へ」で来ても「ハイライトを実際にクリック」して来ても、
  * 表示される内容は常に同じになる。
  */
@@ -80,8 +83,24 @@
     });
   }
 
+  // 要素が「実際に見えているか」を判定する。
+  // ドロップダウンやモーダルは display:none ではなく opacity:0 / visibility:hidden で
+  // 閉じていることがあり、その状態でも getBoundingClientRect は大きさを返す。
+  // そのため見た目の状態も合わせて確認する。
+  function isVisible(el) {
+    if (!el || !document.body.contains(el)) return false;
+    var style = window.getComputedStyle(el);
+    if (style.display === "none" || style.visibility === "hidden") return false;
+    if (parseFloat(style.opacity) === 0) return false;
+    var rect = el.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  }
+
   // モーダルなど「開いておくべきUI状態」を、ハイライト直前に毎回保証する。
-  // 各画面の開閉関数は「開き直しても副作用がない」ことを確認済み。
+  //
+  // requiresVisible を指定した場合は、その要素がすでに見えていればクリックしない。
+  // ドロップダウンの「開く」ボタンのように、押すたびに開閉が入れ替わるトグルを
+  // 二度押しして閉じてしまうのを防ぐためのもの（指定しなければ従来どおり毎回押す）。
   //
   // 注意: このクリックは story-layer 自身が発行する「内部操作」であり、
   // resolveHighlightEl(現在のステップ)が指す要素とは別の要素（モーダルの
@@ -91,6 +110,10 @@
   // 実行中は suppressClickGuard で捕捉フィルタを一時的に無効化する。
   function ensureRequiredUiState(step) {
     if (!step.requiresClickFirst) return;
+    if (step.requiresVisible) {
+      var already = document.querySelector('[data-demo-id="' + step.requiresVisible + '"]');
+      if (isVisible(already)) return;
+    }
     var opener = document.querySelector('[data-demo-id="' + step.requiresClickFirst + '"]');
     if (!opener) return;
     suppressClickGuard = true;
@@ -172,6 +195,14 @@
 
     var el = resolveHighlightEl(step);
     if (el) {
+      // 要素は見つかったが「閉じたドロップダウン」等で見えていないケースを検知する。
+      // ハイライトだけが空中に出てクリックもできない状態になるため、台本側の
+      // requiresClickFirst / requiresVisible の指定漏れを疑う。
+      if (!isVisible(el)) {
+        window.console && window.console.warn && window.console.warn(
+          "story-layer: highlight要素が表示されていません（開く操作が必要かもしれません）: " + step.highlightDemoId
+        );
+      }
       el.scrollIntoView({ block: "center", behavior: "smooth" });
       window.GPSpotlight.show(el, {
         label: step.advanceOn === "click-highlight" ? "ここをクリック" : null

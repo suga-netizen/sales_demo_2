@@ -100,6 +100,31 @@
     );
   }
 
+  // 「GrowthPointの言葉」コーナー。
+  // step.terms に書かれた用語だけを、glossary.js の定義から引いて表示する。
+  // 定義が見つからない用語は黙って飛ばす（台本のtypoでパネルが壊れないように）。
+  function termsHtml(terms) {
+    if (!terms || !terms.length) return "";
+    var dict = window.STORY_GLOSSARY || {};
+    var items = terms
+      .filter(function (term) { return !!dict[term]; })
+      .map(function (term) {
+        return (
+          '<div class="story-panel-term">' +
+          '<p class="story-panel-term-word">' + esc(term) + "</p>" +
+          '<p class="story-panel-term-desc">' + esc(dict[term]) + "</p>" +
+          "</div>"
+        );
+      });
+    if (!items.length) return "";
+    return (
+      '<div class="story-panel-terms">' +
+      '<p class="story-panel-terms-heading">📘 GrowthPointの言葉</p>' +
+      items.join("") +
+      "</div>"
+    );
+  }
+
   function faqHtml(faq) {
     if (!faq || !faq.length) return "";
     return (
@@ -154,6 +179,8 @@
         bulletsHtml(step.bullets) +
         "</div>";
     }
+
+    bodyHtml += termsHtml(step.terms);
 
     if (step.ask) {
       var savedAnswer = window.GPStoryState.getAnswer(step.id);

@@ -6,6 +6,8 @@
 <title>GrowthPoint（デモ）</title>
 <link rel="stylesheet" href="css/tokens.css" />
 <link rel="stylesheet" href="css/base.css" />
+<!-- 追加画面（ユーザー一覧・ユーザー新規登録・アンケート全体結果）で使う ui-lib クラス -->
+<link rel="stylesheet" href="css/ui-lib-added.css" />
 <!-- ストーリーレイヤー（第2段階）: このCSSと下部のstory-layer/*.jsを外せば
      素の12画面モックに戻ります -->
 <link rel="stylesheet" href="story-layer/story-layer.css" />
@@ -15,12 +17,15 @@
 
 <!-- 共通ユーティリティ -->
 <script src="js/util.js"></script>
+<script src="js/question-chart.js"></script>
 
 <!-- データ（画面のJSより先に読み込む） -->
 <script src="js/data/index.js"></script>
 <script src="js/data/learner-data.js"></script>
 <script src="js/data/delivery-data.js"></script>
 <script src="js/data/management-data.js"></script>
+<script src="js/data/survey-data.js"></script>
+<script src="js/data/user-admin-data.js"></script>
 
 <!-- レイアウト・ルーター -->
 <script src="js/layout.js"></script>
@@ -39,6 +44,9 @@
 <script src="js/screens/delivery-history-detail.js"></script>
 <script src="js/screens/content-status-detail.js"></script>
 <script src="js/screens/org-learning-history.js"></script>
+<script src="js/screens/user-list.js"></script>
+<script src="js/screens/user-add.js"></script>
+<script src="js/screens/survey-result.js"></script>
 
 <!-- 起動 -->
 <script src="js/main.js"></script>
@@ -46,6 +54,7 @@
 <!-- ストーリーレイヤー（第2段階・独立モジュール）
      ここから下のscriptタグ一式（と<head>内のstory-layer.css）を削除すれば
      素の12画面モックに完全に戻ります。GP側の既存ファイルは変更していません。 -->
+<script src="story-layer/glossary.js"></script>
 <script src="story-layer/story-script.js"></script>
 <script src="story-layer/state.js"></script>
 <script src="story-layer/spotlight.js"></script>

@@ -1,0 +1,277 @@
+/* ============================================================================
+   GrowthPoint デモモック - 追加コンポーネントのスタイル
+   ユーザー一覧 / ユーザー新規登録 / アンケート全体結果 の3画面を
+   本番ビューどおりに再現するために必要な ui-lib クラスを追加している。
+   出典: Nexus/ui-lib-src/src/components/ 配下の各 _*.scss（値はそのまま写経）
+   base.css（第1段階の12画面用）と役割を分けるためにファイルを分けている。
+   ========================================================================== */
+
+/* ---------- Icon 追加分 ---------- */
+.ui-lib-icon--person-add { background-image: url("../assets/icons/Person Add.svg"); }
+.ui-lib-icon--filter-list { background-image: url("../assets/icons/Filter List.svg"); }
+.ui-lib-icon--starsmini { background-image: url("../assets/icons/StarsMini.svg"); }
+
+/* ---------- Headline ---------- */
+.ui-lib-headline--section {
+  font-size: var(--ui-lib-font-size-lg);
+  font-weight: var(--ui-lib-font-weight-bold);
+  line-height: var(--ui-lib-line-height-heading);
+  margin-top: 0;
+  margin-bottom: var(--ui-lib-space-3);
+}
+
+/* ---------- Toolbar ---------- */
+.ui-lib-toolbar__item--push-right { margin-left: auto; }
+.ui-lib-toolbar__item--grow {
+  flex: 2 1 calc(var(--ui-lib-rem) * 24);
+  min-width: calc(var(--ui-lib-rem) * 18);
+  max-width: none;
+}
+.ui-lib-multi-select { width: 100%; }
+.ui-lib-multi-select .ui-lib-select-group,
+.ui-lib-multi-select .ui-lib-select { width: 100%; }
+
+/* ---------- Field（ユーザー新規登録のインラインレイアウト） ---------- */
+.ui-lib-field--label-lg .ui-lib-field__label-row { width: calc(var(--ui-lib-rem) * 9); }
+.ui-lib-field--label-tight { align-items: center; }
+.ui-lib-field--label-tight .ui-lib-field__label-row { margin-top: 0; }
+.ui-lib-field--label-tight .ui-lib-field__label { padding-top: 0; line-height: 1; }
+.ui-lib-field--label-required-right .ui-lib-field__label-row { justify-content: space-between; }
+.ui-lib-field--input-narrow .ui-lib-field__input { max-width: calc(var(--ui-lib-rem) * 50); }
+.ui-lib-field--align-center { align-items: center; }
+.ui-lib-field--align-center .ui-lib-field__label-row { margin-top: 0; height: calc(var(--ui-lib-rem) * 1.5); }
+.ui-lib-field--align-center .ui-lib-field__label { line-height: 1; }
+.ui-lib-field__meta { display: flex; flex-direction: column; gap: var(--ui-lib-space-1); width: 100%; }
+.ui-lib-field__meta:empty { display: none; }
+.ui-lib-field__meta .ui-lib-field__hint { margin: 0; }
+.ui-lib-field--with-meta.ui-lib-field--inline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--ui-lib-space-4);
+  row-gap: var(--ui-lib-space-2);
+  align-items: center;
+}
+.ui-lib-field--with-meta.ui-lib-field--inline .ui-lib-field__label-row { grid-column: 1; grid-row: 1; align-self: center; margin-top: 0; }
+.ui-lib-field--with-meta.ui-lib-field--inline .ui-lib-field__input { grid-column: 2; grid-row: 1; width: 100%; }
+.ui-lib-field--with-meta.ui-lib-field--inline .ui-lib-field__meta { grid-column: 2; grid-row: 2; }
+
+/* ---------- Field View（Excel取込モーダルの「選択ファイル」） ---------- */
+.ui-lib-field-view--inline { flex-direction: row; align-items: center; gap: var(--ui-lib-space-4); }
+.ui-lib-field-view--inline .ui-lib-field-view__label { width: calc(var(--ui-lib-rem) * 4.5); flex-shrink: 0; }
+.ui-lib-field-view--inline .ui-lib-field-view__value { flex: 1 1 auto; }
+.ui-lib-field-view--label-auto .ui-lib-field-view__label { width: auto; }
+
+/* ---------- Alert ---------- */
+.ui-lib-alert__list { margin: 0; padding-left: 1.2em; list-style: disc; }
+
+/* ---------- Table（ユーザー一覧／自由記述の回答者列） ---------- */
+.ui-lib-table-wrapper--no-max-height { max-height: none; overflow-y: visible; }
+.ui-lib-table__head-cell--sortable .ui-lib-table__sort-button { cursor: pointer; }
+.ui-lib-table__sort-icon {
+  width: calc(var(--ui-lib-rem) * 0.875);
+  height: calc(var(--ui-lib-rem) * 0.875);
+  transform: rotate(0deg);
+  transition: transform .15s ease-out;
+}
+.ui-lib-table__head-cell--sort-asc .ui-lib-table__sort-icon { transform: rotate(180deg); }
+.ui-lib-table__head-cell--sort-desc .ui-lib-table__sort-icon { transform: rotate(0deg); }
+.ui-lib-table--user-list .ui-lib-table__user-name-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-lib-space-2);
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.ui-lib-table--user-list .ui-lib-table__user-name {
+  margin: 0;
+  font-size: var(--ui-lib-font-size-md);
+  font-weight: var(--ui-lib-font-weight-bold);
+  line-height: 1.2;
+  color: var(--ui-lib-color-black);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-lib-table--user-list .ui-lib-table__user-email {
+  font-size: var(--ui-lib-font-size-sm);
+  line-height: 1.4;
+  color: var(--ui-lib-color-placeholder);
+  overflow-wrap: anywhere;
+}
+.ui-lib-table__head-cell--respondent,
+.ui-lib-table__cell--respondent {
+  width: calc(var(--ui-lib-rem) * 14);
+  min-width: calc(var(--ui-lib-rem) * 14);
+  max-width: calc(var(--ui-lib-rem) * 14);
+}
+.ui-lib-table__head-cell--respondent { text-align: left; white-space: nowrap; }
+.ui-lib-table__cell--respondent { text-align: left; white-space: nowrap; }
+.ui-lib-table__cell--muted { color: var(--ui-lib-color-placeholder); }
+
+/* ---------- Tag（権限／状態） ---------- */
+.ui-lib-tag__label { display: inline-flex; align-items: center; }
+.ui-lib-tag__icon { display: inline-flex; align-items: center; justify-content: center; }
+.ui-lib-tag__icon .ui-lib-icon { width: calc(var(--ui-lib-rem) * 0.875); height: calc(var(--ui-lib-rem) * 0.875); }
+.ui-lib-tag--user-role {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-lib-space-1);
+  min-height: calc(var(--ui-lib-rem) * 1.75);
+  padding: 0 var(--ui-lib-space-2);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--ui-lib-font-family-base);
+  font-size: var(--ui-lib-font-size-xs);
+  font-weight: var(--ui-lib-font-weight-bold);
+  line-height: 1;
+  white-space: nowrap;
+}
+.ui-lib-tag--user-role-master {
+  background-color: var(--ui-lib-color-middle-violet);
+  border-color: var(--ui-lib-color-middle-violet);
+  color: var(--ui-lib-color-primary);
+}
+.ui-lib-tag--user-role-master .ui-lib-icon { filter: var(--ui-lib-icon-filter-primary); }
+.ui-lib-tag--user-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-lib-space-1);
+  min-height: calc(var(--ui-lib-rem) * 1.5);
+  padding: 0 var(--ui-lib-space-2);
+  border-radius: var(--ui-lib-radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--ui-lib-font-family-base);
+  font-size: var(--ui-lib-font-size-xs);
+  font-weight: var(--ui-lib-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+.ui-lib-tag--user-status-inactive {
+  background-color: var(--ui-lib-color-disable);
+  border-color: var(--ui-lib-color-border);
+  color: var(--ui-lib-color-dark-gray);
+}
+
+/* ---------- Pagination ---------- */
+.ui-lib-pagination__page-size { display: flex; align-items: center; gap: var(--ui-lib-space-2); }
+.ui-lib-pagination__page-size-select { width: calc(var(--ui-lib-rem) * 5); }
+.ui-lib-pagination__page-size-label { white-space: nowrap; }
+
+/* ---------- Question Result Card（アンケート全体結果） ---------- */
+.ui-lib-question-result-main {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ui-lib-space-2);
+  margin-bottom: var(--ui-lib-space-2);
+}
+.ui-lib-question-result-main__index,
+.ui-lib-question-result-main__prompt {
+  font-size: var(--ui-lib-font-size-lg);
+  font-weight: var(--ui-lib-font-weight-bold);
+  color: var(--ui-lib-color-black);
+  line-height: 1;
+}
+.ui-lib-question-result-children { padding-left: var(--ui-lib-space-6); }
+.ui-lib-question-result-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-lib-space-4);
+  padding: var(--ui-lib-space-5);
+  background-color: var(--ui-lib-color-white);
+  border-radius: var(--ui-lib-radius-md);
+  box-shadow: var(--ui-lib-shadow-sm);
+}
+.ui-lib-question-result-card__header { display: flex; align-items: baseline; gap: var(--ui-lib-space-2); flex-wrap: wrap; }
+.ui-lib-question-result-card__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--ui-lib-font-size-lg);
+  font-weight: var(--ui-lib-font-weight-bold);
+  color: var(--ui-lib-color-black);
+}
+.ui-lib-question-result-card__title {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--ui-lib-space-2);
+  font-size: var(--ui-lib-font-size-sm);
+  font-weight: var(--ui-lib-font-weight-regular);
+  color: var(--ui-lib-color-gray);
+  line-height: 1.4;
+  position: relative;
+  top: calc(var(--ui-lib-rem) * -0.085);
+}
+.ui-lib-question-result-card__question { display: inline-flex; align-items: baseline; line-height: 1.4; }
+.ui-lib-question-result-card__prompt { font-size: var(--ui-lib-font-size-md); color: var(--ui-lib-color-black); }
+.ui-lib-question-result-card__body {
+  display: flex;
+  gap: var(--ui-lib-space-5);
+  align-items: center;
+  padding-left: var(--ui-lib-space-3);
+}
+.ui-lib-question-result-card__choices { flex: 3 1 0; min-width: 0; }
+.ui-lib-question-result-card__choices > .ui-lib-question-choice-list { width: fit-content; max-width: 100%; }
+.ui-lib-question-result-card__choices > .ui-lib-question-choice-list .ui-lib-question-choice-list__item {
+  width: 100%;
+  max-width: 100%;
+  grid-template-columns: auto minmax(12ch, 1fr) max-content;
+}
+.ui-lib-question-result-card__choices > .ui-lib-question-choice-list .ui-lib-question-choice-list__label {
+  min-width: 12ch;
+  white-space: normal;
+  word-break: break-word;
+}
+.ui-lib-question-result-card__choices > .ui-lib-question-choice-list .ui-lib-question-choice-list__value {
+  min-width: calc(var(--ui-lib-rem) * 3);
+  text-align: right;
+  justify-self: end;
+}
+.ui-lib-question-result-card__chart { flex: 7 1 0; min-width: 0; }
+/* 自由記述の回答テーブルは本文いっぱいに広げる */
+.ui-lib-question-result-card__body > .ui-lib-table-wrapper { flex: 1 1 auto; min-width: 0; }
+
+/* ---------- Question Choice List ---------- */
+.ui-lib-question-choice-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ui-lib-space-2); }
+.ui-lib-question-choice-list__item {
+  --ui-lib-question-choice-color: var(--ui-lib-color-border);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--ui-lib-space-2);
+  font-size: var(--ui-lib-font-size-sm);
+  color: var(--ui-lib-color-black);
+}
+.ui-lib-question-choice-list__item--primary { --ui-lib-question-choice-color: var(--ui-lib-color-primary); }
+.ui-lib-question-choice-list__item--muted { --ui-lib-question-choice-color: var(--ui-lib-color-border); }
+.ui-lib-question-choice-list__swatch {
+  width: calc(var(--ui-lib-rem) * 1);
+  height: calc(var(--ui-lib-rem) * 1);
+  border-radius: var(--ui-lib-radius-sm);
+  background-color: var(--ui-lib-question-choice-color);
+  flex-shrink: 0;
+}
+.ui-lib-question-choice-list__label { color: var(--ui-lib-color-black); }
+.ui-lib-question-choice-list__value { color: var(--ui-lib-color-gray); white-space: nowrap; }
+
+/* ---------- Question Chart ---------- */
+.ui-lib-question-chart { width: 100%; min-width: 0; position: relative; }
+.ui-lib-question-chart__canvas { width: 100%; height: calc(var(--ui-lib-rem) * 12.5); display: block; }
+.ui-lib-question-chart__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-lib-space-1);
+  text-align: center;
+  pointer-events: none;
+}
+.ui-lib-question-chart__center-label { font-size: var(--ui-lib-font-size-xs); font-weight: var(--ui-lib-font-weight-bold); color: var(--ui-lib-color-black); }
+.ui-lib-question-chart__center-value { font-size: calc(var(--ui-lib-rem) * 2.5); font-weight: var(--ui-lib-font-weight-bold); }
+.ui-lib-question-chart:not([data-chart-type="doughnut"]) .ui-lib-question-chart__center { display: none; }

@@ -252,6 +252,49 @@ body.story-active.story-panel-minimized .ui-lib-modal__dialog {
   box-shadow: 0 0 0 3px var(--ui-lib-color-light-violet);
 }
 
+/* 用語ブロック（GrowthPointの言葉） */
+.story-panel-terms {
+  padding: var(--ui-lib-space-4);
+  border-radius: var(--ui-lib-radius-md);
+  border: 1px solid var(--ui-lib-color-middle-violet);
+  border-left: 4px solid var(--ui-lib-color-vivid-violet);
+  background: var(--ui-lib-color-light-violet);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-lib-space-3);
+}
+.story-panel-terms-heading {
+  margin: 0;
+  font-size: 13px;
+  font-weight: var(--ui-lib-font-weight-bold);
+  color: var(--ui-lib-color-vivid-violet);
+}
+.story-panel-term + .story-panel-term {
+  padding-top: var(--ui-lib-space-3);
+  border-top: 1px solid var(--ui-lib-color-middle-violet);
+}
+.story-panel-term-word {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: var(--ui-lib-font-weight-bold);
+  color: var(--ui-lib-color-black);
+}
+.story-panel-term-word::before {
+  content: "「";
+}
+.story-panel-term-word::after {
+  content: "」とは";
+  font-size: 12px;
+  font-weight: var(--ui-lib-font-weight-regular);
+  color: var(--ui-lib-color-gray);
+}
+.story-panel-term-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ui-lib-color-dark-gray);
+}
+
 /* FAQ ブロック */
 .story-panel-faq {
   padding: var(--ui-lib-space-4);

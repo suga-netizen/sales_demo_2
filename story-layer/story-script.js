@@ -24,6 +24,10 @@
  *                        一意に絞り込むための追加属性（例: {"data-group-id":"9001"}）
  *   seeing           : 【今ご覧いただいている画面】
  *   bullets          : 【この画面でできること】（3〜5個の短い箇条書き）
+ *   terms            : 【GrowthPointの言葉】として右側に出す用語名の配列。
+ *                        定義本体は story-layer/glossary.js にある。
+ *                        その画面で初めて出てくる言葉だけを1〜2個入れるのがコツ
+ *                        （毎ステップ出すとパネルが読みにくくなる）
  *   ask              : 【お伺いしたいこと】。無ければ null
  *   faq              : [{q, a}]。ハブ画面など一部のビートにのみ設定
  *   advanceOn        : "click-highlight" | "next-button"
@@ -34,11 +38,17 @@
  *   requiresClickFirst: 開いておくべきモーダルの「開くボタン」のdata-demo-id。
  *                        ハイライト直前に毎回クリックし直す（安全・冪等）
  *
- * 【将来の追加候補】「結果が勝手に集まっている」（コンテンツ受講状況の
- * テスト結果・アンケート結果画面）は、第1段階のモックで別画面としては
- * 作っていません（content-status-detail に統合済み）。もし将来
- * ContentResult/Test 相当の専用画面を追加した場合は、act3-status-delayed の
- * 後ろに関連ビートを差し込む想定です。
+ * 【第3段階で追加したもの】
+ *   ・第3幕の後半に「アンケート全体結果」のパート（survey-result画面）
+ *   ・第3幕のあとに「補足　ユーザーの登録方法について」の章（user-list / user-add画面）
+ *   ・各ステップの terms（GPならではの言葉の定義／glossary.js）
+ *
+ * 【画面は本番ビューの写経です】
+ * 追加した3画面は、本番の以下のビューをそのまま写しています。
+ * 台本の文言を書き換えるときも、画面に無いものを説明しないでください。
+ *   user-list     … Areas/Company/Views/Master/User/List.cshtml
+ *   user-add      … Areas/Company/Views/Master/User/Add.cshtml
+ *   survey-result … Areas/Company/Views/ContentResult/Survey.cshtml
  * ============================================================
  */
 (function () {
@@ -46,9 +56,10 @@
 
   var acts = [
     { id: "act0", label: "導入" },
-    { id: "act1", label: "第1幕　社員には、こう届きます" },
-    { id: "act2", label: "第2幕　人事の操作は、これだけです" },
-    { id: "act3", label: "第3幕　研修が、会社に残ります" },
+    { id: "act1", label: "第1幕　社員にはこう届きます" },
+    { id: "act2", label: "第2幕　人事の操作はこれだけです" },
+    { id: "act3", label: "第3幕　研修履歴が会社に残ります" },
+    { id: "act4", label: "補足　ユーザーの登録方法について" },
     { id: "closing", label: "次のステップ" }
   ];
 
@@ -61,10 +72,9 @@
       slideType: "notice",
       title: "これは、GrowthPointのデモ画面です",
       bullets: [
-        "架空の会社「株式会社フォレストブリッジ」の画面です",
+        "架空の会社の画面です",
         "研修を1本、実施し終えた状態のデータが入っています",
-        "実在する企業のデータではありません",
-        "実際の画面と同じ構成で、操作しながらご覧いただけます"
+        "実際のサービスと同じ画面構成を、操作しながらご覧いただけます"
       ],
       advanceOn: "next-button"
     },
@@ -75,11 +85,12 @@
       slideType: "agenda",
       title: "今日ご覧いただく流れ",
       bullets: [
-        "社員には、こう届きます　… 研修を受ける社員側の画面",
-        "人事の操作は、これだけです　… 研修を届ける側の画面",
-        "研修が、会社に残ります　… 実施したあとに見えるもの"
+        "社員にはこう届きます　… 研修を受ける社員側の画面",
+        "人事の操作はこれだけです　… 研修を届ける側の画面",
+        "研修履歴が会社に残ります　… 受講状況・テスト・アンケートを振り返る画面",
+        "（補足）ユーザーの登録方法について　… 社員をGrowthPointに登録する画面"
       ],
-      footnote: "所要時間：15分ほどです",
+      footnote: "所要時間：約20分",
       advanceOn: "next-button"
     },
 
@@ -90,8 +101,8 @@
       screen: "__slide__",
       slideType: "act-open",
       actNumber: 1,
-      title: "社員には、こう届きます",
-      body: "まずは、実際に研修を受ける社員側の画面からご覧ください。",
+      title: "社員にはこう届きます",
+      body: "まずは、実際に研修を受ける社員側の画面をご紹介します。",
       advanceOn: "next-button"
     },
     {
@@ -101,13 +112,13 @@
       highlightDemoId: null,
       seeing: "学習する（社員＝受講者の画面）",
       bullets: [
-        "ここからは、実際に研修を受ける社員側の画面です",
-        "社員は、学習に関することをすべてこの画面で確認します",
-        "上から順に、①教育担当者からのお知らせ ②これまでの学習の記録 ③いま受けている研修 の3つが並びます",
-        "社員がやることは、この画面を開いて上から進めるだけです"
+        "これが、実際に研修を受ける社員側の画面です",
+        "社員は、学習に関することをすべてこの画面のみで確認できます",
+        "上から順に、①教育担当者からのお知らせ ②これまでの学習の記録 ③いま受けている研修 が並んでいます",
+        "この画面を開いて上から順にやることを進めるだけで、学習が進みます"
       ],
       faq: [
-        { q: "ITに詳しくない社員でも使えますか？", a: "受講者の操作は、届いたメールのリンクを開いて、上から順に進めるだけです。" }
+        { q: "ITに詳しくない社員でも使えますか？", a: "届いたメールのリンクを開いて、上から順に課題を進めるだけの簡単な操作なので問題ありません。" }
       ],
       advanceOn: "next-button"
     },
@@ -118,9 +129,9 @@
       highlightDemoId: "learning-top-unread-messages",
       seeing: "学習する（社員＝受講者の画面）",
       bullets: [
-        "一番上は、教育担当者からのお知らせです",
-        "例：「【必須】情報セキュリティ基礎研修2026 受講のお願い」といったご案内が届きます",
-        "同じ内容がメールにも届くので、見落としがありません"
+        "一番上には、教育担当者からのお知らせが表示されます",
+        "例：「【必須】情報セキュリティ基礎研修20XX 受講のお願い」",
+        "メッセージ受信通知がメールにも届くので、見落としがありません"
       ],
       ask: null,
       advanceOn: "next-button"
@@ -132,9 +143,9 @@
       highlightDemoId: "learning-top-highlight",
       seeing: "学習する（社員＝受講者の画面）",
       bullets: [
-        "これまでの学習の積み重ねが、数字で表示されます",
-        "学習時間・修了したコース数・獲得した学習ワードの3つです",
-        "「あなたの学習履歴」から、さらに詳しく振り返れます"
+        "これまでの学習の積み重ねを、数字で振り返ることができます",
+        "学習時間・終了したコース数・獲得した学習ワードの3つで構成されています",
+        "「あなたの学習履歴」から、詳細な内容が振り返れます"
       ],
       advanceOn: "click-highlight"
     },
@@ -147,7 +158,7 @@
       bullets: [
         "社員本人が、これまで何を学んできたかを振り返る画面です",
         "学習時間・終了コース・獲得学習ワードの3つで構成されています",
-        "研修を受けた記録が、本人の中に積み上がっていきます"
+        "研修を受けた記録が、このページに積み上がっていきます"
       ],
       advanceOn: "next-button"
     },
@@ -158,10 +169,11 @@
       highlightDemoId: "learning-history-study-hours",
       seeing: "あなたの学習履歴",
       bullets: [
-        "どの分野を、どのくらい学んできたかがカテゴリ別にわかります",
-        "カテゴリは、シンキング・マネジメント・テクノロジーなど8種類です",
+        "これまでの学習量が、分野カテゴリ別にわかります",
+        "カテゴリには、シンキング・マネジメント・テクノロジーなどの8種類があります",
         "これまでの合計学習時間も、ひと目でわかります"
       ],
+      terms: ["カテゴリ"],
       advanceOn: "next-button"
     },
     {
@@ -171,11 +183,12 @@
       highlightDemoId: "learning-history-completed-courses",
       seeing: "あなたの学習履歴",
       bullets: [
-        "修了したコースの数と、直近に終えたコースが表示されます",
+        "終了したコースの数と、直近に終えたコースが表示されます",
         "「学習コース一覧」を開くと、過去に受けた研修・テスト・配布された資料まで遡って振り返れます",
         "「あの研修で何を配られたか」を、本人がいつでも確認できます",
-        "学んだ内容は「学習ワード」としても記録されます（※現時点では弊社提供の研修のみ対応）"
+        "学んだ内容は「学習ワード」としても記録されます（※現時点ではIEC提供の研修のみ対応）"
       ],
+      terms: ["学習ワード"],
       advanceOn: "next-button"
     },
     {
@@ -186,9 +199,10 @@
       seeing: "学習する（社員＝受講者の画面）",
       bullets: [
         "トップに戻ります。3つ目が「学習中のコース」です",
-        "いま受けるべき研修が、ここに表示されます",
-        "配信されると自動で表示されるので、社員が探す必要はありません"
+        "いま受けている研修が、ここに表示されます",
+        "研修が配信されると自動で表示されるので、社員が自分で設定する必要はありません"
       ],
+      terms: ["コース", "配信"],
       advanceOn: "click-highlight"
     },
     {
@@ -198,10 +212,11 @@
       highlightDemoId: null,
       seeing: "学習中のコース詳細（社員が研修を進める画面）",
       bullets: [
-        "社員が実際に研修を進める画面です",
-        "1つの研修に必要なものが、すべてこの1画面にまとまります",
+        "社員が実際に学習を進める画面です",
+        "1つの研修・コースに含まれる課題が、この1画面にすべてまとまります",
         "上から順に進めるだけで、受講が完了します"
       ],
+      terms: ["コンテンツ"],
       advanceOn: "next-button"
     },
     {
@@ -211,9 +226,9 @@
       highlightDemoId: "course-detail-contents",
       seeing: "学習中のコース詳細",
       bullets: [
-        "事前課題の動画・テスト、当日の集合研修、その後のアンケートが、順番に並びます",
-        "研修の「前・当日・後」が、ひとつながりで届きます",
-        "バラバラのメールやファイルを探す必要がありません"
+        "事前課題の動画・テスト、当日の集合研修の概要、その後のアンケートなどが、順番に並びます",
+        "「研修前」「当日」「研修後」が、ひとつながりで届きます",
+        "メールやファイルでバラバラの情報を探す必要がありません"
       ],
       advanceOn: "next-button"
     },
@@ -226,8 +241,9 @@
       bullets: [
         "前のコンテンツが終わっていないと、次に進めません",
         "期限を過ぎると赤く表示され、本人に自動で通知が届きます",
-        "「事前課題をやっていない人がいる」が、起きにくくなります"
+        "「事前課題をやっていない人がそのままになる」ことが、起きにくくなります"
       ],
+      terms: ["期日"],
       ask: "今、事前課題の催促はどなたがされていますか？",
       advanceOn: "next-button"
     },
@@ -239,8 +255,8 @@
       screen: "__slide__",
       slideType: "act-open",
       actNumber: 2,
-      title: "人事の操作は、これだけです",
-      body: "いま社員に届いていた画面を、人事はどう用意したのか。裏側の操作をご覧ください。",
+      title: "人事の操作はこれだけです",
+      body: "いま社員に届いていた画面を、人事（教育担当者）はどう用意したのか。裏側の操作をご覧ください。",
       advanceOn: "next-button"
     },
     {
@@ -255,8 +271,9 @@
         "「マーケットからコースを探す」「コースやコンテンツを作る」「配信計画を設定する」の3つの入口があります",
         "下には、これまでに作った配信計画の一覧が並びます"
       ],
+      terms: ["配信"],
       faq: [
-        { q: "コースを一から作らないといけないのですか？", a: "弊社の研修をご利用の場合は不要です。マーケットから選ぶだけで、「配信計画を設定する」から始められます。" }
+        { q: "コースを一から作らないといけないのですか？", a: "IECの研修をご利用の場合は不要です。マーケットから選ぶだけで、「配信計画を設定する」から始められます。" }
       ],
       advanceOn: "next-button"
     },
@@ -267,7 +284,7 @@
       highlightDemoId: "delivery-list-action-plan",
       seeing: "教育計画を立てる",
       bullets: [
-        "今日は、弊社の研修を社員に配信する流れをご覧いただきます",
+        "今日は、IECの研修を社員に配信する流れをご覧いただきます",
         "「配信計画を設定する」から始めます"
       ],
       advanceOn: "click-highlight"
@@ -281,8 +298,11 @@
       bullets: [
         "配信の準備は、3つのステップで完了します",
         "STEP1では、配信グループの名前と説明を入力します",
-        "「2026年度　3年目社員」のように、誰に届けるかのまとまりです"
+        "配信グループとは「どの研修を・誰に届けるか」のひとまとまりのことです",
+        "ここでは、いま画面に入っている「ハラスメント防止研修【計画中】」という名前で作っています",
+        "「2026年度 3年目社員向け ハラスメント防止研修」のように、対象者がわかる名前をつける運用もできます"
       ],
+      terms: ["配信グループ", "配信計画"],
       advanceOn: "next-button"
     },
     {
@@ -292,8 +312,8 @@
       highlightDemoId: "step2-open-modal",
       seeing: "配信計画を作成 STEP2（コース登録）",
       bullets: [
-        "STEP2では、配るコースを選びます",
-        "「コースを追加」から、選べるコースの一覧が開きます"
+        "STEP2では、配信するコースを選びます",
+        "「コースを追加」から、選べるコースの一覧を開きます"
       ],
       advanceOn: "click-highlight"
     },
@@ -305,10 +325,11 @@
       requiresClickFirst: "step2-open-modal",
       seeing: "配信計画を作成 STEP2（コース選択モーダル）",
       bullets: [
-        "「マーケット」が弊社提供の研修、「インハウス（自社コース）」が御社で作ったコースです",
+        "「マーケット」が弊社提供の研修、「自社コース」が御社で作ったコースです",
         "弊社の研修をご利用の場合は、マーケットから選ぶだけです",
         "チェックを入れて「選択する」を押せば登録完了です"
       ],
+      terms: ["マーケット", "自社コース"],
       advanceOn: "next-button"
     },
     {
@@ -330,9 +351,9 @@
       highlightDemoId: "step3-section-1005",
       seeing: "配信計画を作成 STEP3（配信設定）",
       bullets: [
-        "動画やテストには、いつまでに受けてほしいかの期日を設定します",
-        "期日を過ぎてもまだ終わっていない方には、前日までに自動でリマインドが届きます",
-        "案内メールもリマインドも、手作業では発生しません"
+        "動画やテストには、期日を設定することができます",
+        "期日を過ぎてもまだ終わっていない方には、自動でリマインドが届きます",
+        "案内メールやリマインドを、手作業送る必要はなくなります"
       ],
       ask: "今、研修1本あたりの案内メールや出欠の取りまとめに、どのくらい時間がかかっていますか？",
       advanceOn: "next-button"
@@ -361,7 +382,7 @@
         "登録済みの社員から選ぶだけで、名簿を作り直す必要はありません"
       ],
       faq: [
-        { q: "社員の登録は大変ですか？", a: "最初に一度、Excelファイルで一括登録できます。必須項目は姓・名・メールアドレスの3つだけです。部門や入社年月などは後から追加もできます。" }
+        { q: "社員の登録は大変ですか？", a: "Excelファイルで一括登録できます。最後に補足のパートで、実際の画面をご覧いただきます。" }
       ],
       advanceOn: "next-button"
     },
@@ -374,22 +395,22 @@
       seeing: "配信対象ユーザーを設定（ユーザー選択モーダル）",
       bullets: [
         "部門や入社年月で絞り込めます",
-        "「2026年度の3年目社員」のような対象も、その場で抽出できます",
+        "「20XX年度の3年目社員」のような対象も、その場で抽出できます",
         "一括操作で、まとめて選択できます",
         "Excelで名簿を作り、転記する作業がなくなります"
       ],
       advanceOn: "next-button"
     },
 
-    // ============================================================ 第3幕　研修が、会社に残ります
+    // ============================================================ 第3幕　研修履歴が、会社に残ります
     {
       id: "slide-act3-open",
       actId: "act3",
       screen: "__slide__",
       slideType: "act-open",
       actNumber: 3,
-      title: "研修が、会社に残ります",
-      body: "配信したあと、何が見えるようになるのかをご覧ください。",
+      title: "研修履歴が会社に残ります",
+      body: "配信したあと、受講の履歴をどうやって見るのかをご案内します。",
       advanceOn: "next-button"
     },
     {
@@ -399,7 +420,7 @@
       highlightDemoId: null,
       seeing: "配信を管理する（人事・教育担当者の画面）",
       bullets: [
-        "配信したあとは、この画面がすべてです",
+        "配信後の管理は、すべてこの画面で行えます",
         "直近の研修予定と、配信したコースの進捗を、ここで管理します"
       ],
       advanceOn: "next-button"
@@ -414,8 +435,9 @@
         "直近1ヶ月の研修予定が、日程順に並びます",
         "研修名・日時・受講人数がひと目でわかります",
         "「出欠管理」から、当日の出欠をまとめて登録できます",
-        "受講者本人の操作は不要なので、なりすまし出席の心配もありません"
+        "受講者本人は出欠の操作ができないので、なりすまし出席の心配もありません"
       ],
+      terms: ["出欠管理"],
       advanceOn: "next-button"
     },
     {
@@ -465,6 +487,7 @@
       bullets: [
         "1つのコンテンツを、誰がどこまで受けたかがわかる画面です"
       ],
+      terms: ["受講状況"],
       advanceOn: "next-button"
     },
     {
@@ -476,8 +499,9 @@
       bullets: [
         "終了・受講中・未着手の割合が、ひと目でわかります",
         "テストは自動で採点され、平均点も表示されます",
-        "アンケートも同じで、集計作業は発生しません"
+        "アンケートも同様で、集計作業は発生しません"
       ],
+      terms: ["テスト"],
       advanceOn: "next-button"
     },
     {
@@ -494,6 +518,82 @@
       ask: "研修後の報告資料は、今どなたが作られていますか？",
       advanceOn: "next-button"
     },
+
+    // ---------------- アンケート全体結果 ----------------
+    {
+      id: "act3-survey-entry",
+      actId: "act3",
+      screen: "content-status-detail",
+      highlightDemoId: "content-status-detail-survey-result",
+      presetState: { gpmock_delivery_group_id: "9001", gpmock_content_status_section_id: "1004" },
+      seeing: "コンテンツ受講状況（研修後アンケート）",
+      bullets: [
+        "同じ見方で、研修後のアンケートも確認できます",
+        "アンケートやテストは、受講状況とは別に「全体結果」の画面があります",
+        "右上の「全体結果を見る」を開いてみます"
+      ],
+      terms: ["アンケート"],
+      advanceOn: "click-highlight"
+    },
+    {
+      id: "act3-survey-overview",
+      actId: "act3",
+      screen: "survey-result",
+      highlightDemoId: null,
+      presetState: { gpmock_survey_section_id: "1004" },
+      seeing: "アンケート全体結果",
+      bullets: [
+        "回答は、社員が答えた時点で自動的に集計されています",
+        "上に配信グループ・回答期限・回答者数がまとまっています",
+        "その下に、設問ごとの結果が並びます",
+        "集計のためにExcelを開いて数える作業は発生しません"
+      ],
+      advanceOn: "next-button"
+    },
+    {
+      id: "act3-survey-questions",
+      actId: "act3",
+      screen: "survey-result",
+      highlightDemoId: "survey-result-question",
+      highlightAttrs: { "data-question-key": "1-1" },
+      seeing: "アンケート全体結果（設問ごとの結果）",
+      bullets: [
+        "選択式の設問は、選択肢ごとの人数とグラフが自動で出ます",
+        "左に選択肢と人数、右にその分布のグラフが並びます",
+        "設問の種類（単一選択・複数選択・○×形式など）に応じてグラフの形が変わります",
+        "そのまま報告資料の材料として使えます"
+      ],
+      advanceOn: "next-button"
+    },
+    {
+      id: "act3-survey-truefalse",
+      actId: "act3",
+      screen: "survey-result",
+      highlightDemoId: "survey-result-question",
+      highlightAttrs: { "data-question-key": "2-2" },
+      seeing: "アンケート全体結果（○×形式の設問）",
+      bullets: [
+        "○×形式の設問は、○と答えた方の割合が中央に表示されます",
+        "「業務に関係があると感じたか」のような設問の結果が、ひと目でわかります"
+      ],
+      advanceOn: "next-button"
+    },
+    {
+      id: "act3-survey-free",
+      actId: "act3",
+      screen: "survey-result",
+      highlightDemoId: "survey-result-question",
+      highlightAttrs: { "data-question-key": "3-2" },
+      seeing: "アンケート全体結果（記述式の回答）",
+      bullets: [
+        "自由記述の回答は、回答と回答者の一覧でそのまま読めます",
+        "匿名アンケートに設定した場合は、回答者は「（匿名）」と表示されます",
+        "「次はこのテーマを」といった声が、次の教育計画の材料になります"
+      ],
+      ask: "研修後のアンケートは、今どのように集めて集計されていますか？",
+      advanceOn: "next-button"
+    },
+
     {
       id: "act3-org-overview",
       actId: "act3",
@@ -502,7 +602,7 @@
       seeing: "組織の学習履歴（人事・上司が見る画面）",
       bullets: [
         "会社全体や、部門ごとの学習状況が見える画面です",
-        "組織として、どのような学習をどのくらいしてきたかの記録が残ります"
+        "組織として、どのような学習にどのくらい取り組んできたかの記録が残ります"
       ],
       advanceOn: "next-button"
     },
@@ -533,9 +633,166 @@
       seeing: "組織の学習履歴",
       bullets: [
         "どの分野を、どれだけ学んでいるかが部門ごとにわかります",
-        "GPを使うと、誰が何をどれだけ学んだかが会社に残り、次の教育計画を立てる材料になります",
+        "GPを使うと、誰が何をどれだけ学んだかの記録が会社に残り、次の教育計画を立てる材料になります",
         "学んだ内容は「学習ワード」としても記録されます（※現時点では弊社提供の研修のみ対応）"
       ],
+      advanceOn: "next-button"
+    },
+
+    // ============================================================ 補足　ユーザーの登録方法について
+    {
+      id: "slide-act4-open",
+      actId: "act4",
+      screen: "__slide__",
+      slideType: "act-open",
+      actNumber: "補足",
+      title: "ユーザーの登録方法について",
+      body: "ここまでが研修を届けるまでの一連の流れです。最後に、その前提となる「社員をGrowthPointに登録する方法」を補足でご紹介します。",
+      advanceOn: "next-button"
+    },
+    {
+      id: "act4-user-overview",
+      actId: "act4",
+      screen: "user-list",
+      highlightDemoId: null,
+      seeing: "ユーザー一覧（人事・教育担当者の画面）",
+      bullets: [
+        "GrowthPointに登録された社員の一覧です",
+        "登録するのは最初の1回だけで、以降はこの名簿が残り続けます",
+        "ここに登録された社員が、配信の対象者として選べるようになります",
+        "登録方法は「1名ずつ」と「Excelで一括」の2通りです"
+      ],
+      terms: ["ユーザー"],
+      faq: [
+        { q: "全社員を登録しないと始められませんか？", a: "いいえ。まずは対象の研修を受ける方だけを登録して始めることもできます。後から追加登録もできます。" }
+      ],
+      advanceOn: "next-button"
+    },
+    {
+      id: "act4-user-add-open",
+      actId: "act4",
+      screen: "user-list",
+      highlightDemoId: "user-list-add",
+      seeing: "ユーザー一覧",
+      bullets: [
+        "中途入社など、1名だけ増えたときは「ユーザー新規登録」から追加します",
+        "開いてみます"
+      ],
+      advanceOn: "click-highlight"
+    },
+    {
+      id: "act4-user-add-form",
+      actId: "act4",
+      screen: "user-add",
+      highlightDemoId: "user-add-panel",
+      seeing: "ユーザー新規登録",
+      bullets: [
+        "必須なのは、メールアドレス・姓・名の3つだけです",
+        "ユーザーコード・性別・生年・入社年月日は、わかる範囲で入れておけば十分です",
+        "所属部門を入れておくと、配信のときに部門で絞り込めるようになります",
+        "「マスター管理」にチェックを入れると、この画面を操作できる管理者になります"
+      ],
+      terms: ["ユーザーコード"],
+      advanceOn: "next-button"
+    },
+    {
+      id: "act4-user-import-menu",
+      actId: "act4",
+      screen: "user-list",
+      highlightDemoId: "user-list-import-toggle",
+      seeing: "ユーザー一覧",
+      bullets: [
+        "人数が多いときは、Excelでまとめて登録します",
+        "「一括登録・変更（Excel）」を開いてみます"
+      ],
+      advanceOn: "click-highlight"
+    },
+    {
+      id: "act4-user-import-options",
+      actId: "act4",
+      screen: "user-list",
+      highlightDemoId: "user-list-import-panel",
+      requiresClickFirst: "user-list-import-toggle",
+      requiresVisible: "user-list-import-panel",
+      seeing: "ユーザー一覧（一括登録・変更メニュー）",
+      bullets: [
+        "「一覧ダウンロード」で、今登録されている社員の一覧をExcelで受け取れます",
+        "そのExcelに新しい社員の行を足して、「アップロード（追加・更新）」で戻します",
+        "同じ書式のまま追記するだけなので、専用の書き方を覚える必要はありません",
+        "すでに登録済みの社員の情報を、まとめて更新することもできます"
+      ],
+      advanceOn: "next-button"
+    },
+    {
+      id: "act4-user-import-upload",
+      actId: "act4",
+      screen: "user-list",
+      highlightDemoId: "user-list-import-upload",
+      requiresClickFirst: "user-list-import-toggle",
+      requiresVisible: "user-list-import-panel",
+      seeing: "ユーザー一覧（一括登録・変更メニュー）",
+      bullets: [
+        "記入したExcelを「アップロード（追加・更新）」から取り込みます"
+      ],
+      advanceOn: "click-highlight"
+    },
+    {
+      id: "act4-user-import-confirm",
+      actId: "act4",
+      screen: "user-list",
+      highlightDemoId: "user-import-confirm-modal",
+      requiresClickFirst: "user-list-import-upload",
+      requiresVisible: "user-import-confirm-modal",
+      seeing: "Excel取込の確認",
+      bullets: [
+        "選んだファイルを確認してから取り込みます",
+        "「取込する」を押してみます"
+      ],
+      advanceOn: "next-button"
+    },
+    {
+      id: "act4-user-import-error",
+      actId: "act4",
+      screen: "user-list",
+      highlightDemoId: "user-list-import-error",
+      requiresClickFirst: "user-import-confirm",
+      requiresVisible: "user-list-import-error",
+      seeing: "ユーザー一覧（取込エラー）",
+      bullets: [
+        "Excelの中身に不備があると、このように何行目が悪いかが表示されます",
+        "エラーが1件でもあると、1件も登録されません",
+        "中途半端に一部だけ登録されてしまうことがない作りです",
+        "Excelの該当行を直して、取り込み直します"
+      ],
+      advanceOn: "next-button"
+    },
+    {
+      id: "act4-user-import-retry",
+      actId: "act4",
+      screen: "user-list",
+      highlightDemoId: "user-list-import-upload",
+      requiresClickFirst: "user-list-import-toggle",
+      requiresVisible: "user-list-import-panel",
+      seeing: "ユーザー一覧（修正したファイルを取り込む）",
+      bullets: [
+        "エラーを直したExcelを、同じ手順で取り込み直します"
+      ],
+      advanceOn: "click-highlight"
+    },
+    {
+      id: "act4-user-import-done",
+      actId: "act4",
+      screen: "user-list",
+      highlightDemoId: "user-list-import-success",
+      requiresClickFirst: "user-import-confirm",
+      requiresVisible: "user-list-import-success",
+      seeing: "ユーザー一覧（取込完了）",
+      bullets: [
+        "12名の登録が完了し、一覧に追加されました",
+        "所要時間は、Excelを選んで確認して押すだけの数十秒です",
+        "この社員たちが、そのまま配信の対象者として選べるようになります"
+      ],
+      ask: "今、社員の名簿はどのように管理されていますか？（Excel・人事システムなど）",
       advanceOn: "next-button"
     },
 
@@ -544,11 +801,11 @@
       id: "closing",
       actId: "closing",
       screen: "__closing__",
-      talk: "今日お見せしたのは架空の会社の画面です。次は御社の実際の研修で、この画面を一緒に作ってみませんか。弊社の担当者と30〜60分いただければ、御社の運用イメージまで具体化できます。",
+      talk: "今日お見せしたのは架空の会社の画面です。次は御社の実際の研修で、この画面を一緒に作ってみませんか。ご相談の時間を30〜60分いただければ、弊社担当者が、御社の運用イメージを具体化します。",
       closingQuestions: [
-        { id: "q1", label: "研修の「前・当日・後」で一番困っているのはどれですか？" },
-        { id: "q2", label: "年間の研修は何本くらいですか？" },
-        { id: "q3", label: "社内でご検討いただく場合、どなたを交えて進めるのが良さそうですか？" }
+        { id: "q1", label: "研修の「前・当日・後」で一番手間がかかるのはどれですか？" },
+        { id: "q2", label: "年間の研修は何本くらい実施していますか？" },
+        { id: "q3", label: "社内でご検討いただく際、どなたを交えてご相談を進めるのが良さそうですか？" }
       ]
     }
   ];
@@ -556,7 +813,7 @@
   window.STORY_SCRIPT = {
     meta: {
       title: "GrowthPoint 商談デモ台本",
-      estimatedMinutes: "15分ほど"
+      estimatedMinutes: "20分ほど"
     },
     acts: acts,
     steps: steps

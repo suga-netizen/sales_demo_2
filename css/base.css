@@ -220,6 +220,8 @@ details > summary::-webkit-details-marker { display: none; }
 .ui-lib-icon--access-time { background-image: url("../assets/icons/Access Time.svg"); }
 .ui-lib-icon--history { background-image: url("../assets/icons/History.svg"); }
 .ui-lib-icon--open-in-new { background-image: url("../assets/icons/Open In New.svg"); }
+.ui-lib-icon--upload { background-image: url("../assets/icons/Upload.svg"); }
+.ui-lib-icon--download { background-image: url("../assets/icons/Download.svg"); }
 
 /* ---------- Button ---------- */
 .ui-lib-button {
