@@ -8,6 +8,9 @@
 <link rel="stylesheet" href="css/base.css" />
 <!-- 追加画面（ユーザー一覧・ユーザー新規登録・アンケート全体結果）で使う ui-lib クラス -->
 <link rel="stylesheet" href="css/ui-lib-added.css" />
+<!-- 狭い画面で日本語が1文字ずつ縦積みになるのを防ぐ折り返しルール
+     （本文カラムの実測幅で効く。js/responsive.js とセット） -->
+<link rel="stylesheet" href="css/responsive.css" />
 <!-- ストーリーレイヤー（第2段階）: このCSSと下部のstory-layer/*.jsを外せば
      素の12画面モックに戻ります -->
 <link rel="stylesheet" href="story-layer/story-layer.css" />
@@ -17,6 +20,7 @@
 
 <!-- 共通ユーティリティ -->
 <script src="js/util.js"></script>
+<script src="js/responsive.js"></script>
 <script src="js/question-chart.js"></script>
 
 <!-- データ（画面のJSより先に読み込む） -->

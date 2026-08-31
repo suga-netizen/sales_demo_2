@@ -10,23 +10,37 @@
    ========================================================================== */
 
 /* ---------------------------------------------------------------
+   パネル幅（ビューポートに合わせて可変）
+   380px 固定だと 1366px クラスのノートPCで本文カラムが 600px を切り、
+   カード内の日本語が1文字ずつ縦積みになってしまうため、狭い画面では
+   パネル側を細くして本文に幅を返す。
+   --------------------------------------------------------------- */
+:root {
+  --story-panel-width: 380px;
+  --story-panel-minimized-width: 40px;
+}
+@media (max-width: 1600px) { :root { --story-panel-width: 340px; } }
+@media (max-width: 1400px) { :root { --story-panel-width: 300px; } }
+@media (max-width: 1200px) { :root { --story-panel-width: 272px; } }
+
+/* ---------------------------------------------------------------
    本体レイアウトの余白調整（story-active 時のみ、右側パネル分を確保）
    --------------------------------------------------------------- */
 body.story-active .ui-lib-layout-shell__header,
 body.story-active .ui-lib-layout-shell__content {
-  margin-right: 380px;
+  margin-right: var(--story-panel-width);
   transition: margin-right 0.2s ease;
 }
 body.story-active.story-panel-minimized .ui-lib-layout-shell__header,
 body.story-active.story-panel-minimized .ui-lib-layout-shell__content {
-  margin-right: 40px;
+  margin-right: var(--story-panel-minimized-width);
 }
 body.story-active .ui-lib-modal__dialog {
-  right: calc(10vw + 380px);
+  right: calc(10vw + var(--story-panel-width));
   transition: right 0.2s ease;
 }
 body.story-active.story-panel-minimized .ui-lib-modal__dialog {
-  right: calc(10vw + 40px);
+  right: calc(10vw + var(--story-panel-minimized-width));
 }
 
 /* ---------------------------------------------------------------
@@ -94,7 +108,7 @@ body.story-active.story-panel-minimized .ui-lib-modal__dialog {
   position: fixed;
   top: 0;
   right: 0;
-  width: 380px;
+  width: var(--story-panel-width);
   height: 100vh;
   background: var(--ui-lib-color-white);
   box-shadow: -4px 0 16px rgba(0, 0, 0, 0.12);
@@ -106,7 +120,7 @@ body.story-active.story-panel-minimized .ui-lib-modal__dialog {
   transition: transform 0.2s ease;
 }
 #story-panel.story-panel--minimized {
-  transform: translateX(340px);
+  transform: translateX(calc(var(--story-panel-width) - var(--story-panel-minimized-width)));
 }
 
 #story-panel-header {
@@ -406,7 +420,7 @@ body.story-active.story-panel-minimized .ui-lib-modal__dialog {
 #story-note-modal.is-open { display: flex; }
 #story-note-modal-box {
   width: 420px;
-  max-width: calc(100vw - 420px);
+  max-width: calc(100vw - var(--ui-lib-space-6) * 2);
   background: var(--ui-lib-color-white);
   border-radius: var(--ui-lib-radius-md);
   box-shadow: var(--ui-lib-shadow-lg);
@@ -493,7 +507,7 @@ body.story-active.story-panel-minimized .ui-lib-modal__dialog {
   display: none;
   position: fixed;
   inset: 0;
-  right: 380px;
+  right: var(--story-panel-width);
   overflow-y: auto;
   background: linear-gradient(160deg, var(--ui-lib-color-bg-violet) 0%, #eeeaff 100%);
   z-index: 99980;
@@ -502,7 +516,7 @@ body.story-active.story-panel-minimized .ui-lib-modal__dialog {
   justify-content: center;
 }
 #story-slide-overlay.is-open { display: flex; }
-body.story-panel-minimized #story-slide-overlay { right: 40px; }
+body.story-panel-minimized #story-slide-overlay { right: var(--story-panel-minimized-width); }
 
 #story-slide-panel {
   max-width: 640px;
@@ -627,14 +641,14 @@ body.story-panel-minimized #story-slide-overlay { right: 40px; }
   display: none;
   position: fixed;
   inset: 0;
-  right: 380px;
+  right: var(--story-panel-width);
   overflow-y: auto;
   background: var(--ui-lib-color-bg-violet);
   z-index: 99980;
   font-family: var(--ui-lib-font-family-base);
 }
 #story-closing-overlay.is-open { display: block; }
-body.story-panel-minimized #story-closing-overlay { right: 40px; }
+body.story-panel-minimized #story-closing-overlay { right: var(--story-panel-minimized-width); }
 #story-closing-panel {
   max-width: 720px;
   margin: 0 auto;

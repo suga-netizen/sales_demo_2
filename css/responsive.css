@@ -1,0 +1,144 @@
+/* ============================================================================
+   GrowthPoint デモモック - 狭い画面での折り返しルール
+   ---------------------------------------------------------------------------
+   症状: 画面の小さいPCで見ると、カード内の日本語が1文字ずつ縦積みになって
+         読めない。
+   原因: base.css には @media が一切なく（tokens.css のブレークポイントも
+         「商談PC画面幅前提のため未使用」）、
+           .ui-lib-card-grid / .ui-lib-learning-highlight__track = 3列固定
+           .ui-lib-contents-card = auto 1fr auto auto
+           .ui-lib-org-learning-summary = .8fr / 1.2fr
+         といった固定カラムが、本文カラムが狭くなってもそのまま維持される。
+         各カラムは min-width:0 なので、幅が足りなくなると 1fr 側（＝日本語の
+         タイトル）が数pxまで潰れ、1文字ずつ改行される（＝縦書きに見える）。
+         ストーリーレイヤー使用時は本文が 380px 分さらに削られるので、
+         1366x768 クラスのノートPCで顕在化する。
+   方針: 本文カラムの実測幅（js/responsive.js が <html> に付ける gp-lt-*）で
+         段階的に段組みを解除する。480px を下回ったら横スクロールに逃がして、
+         それ以上は絶対に潰さない。
+   ========================================================================== */
+
+/* ---------- ビューポートが狭いときのシェル（サイドナビを少し詰める） ---------- */
+.ui-lib-side-nav__label { white-space: nowrap; }
+
+@media (max-width: 1200px) {
+  .ui-lib-layout-shell__frame {
+    grid-template-columns: calc(var(--ui-lib-rem) * 12.5) 1fr;
+    column-gap: var(--ui-lib-space-4);
+  }
+  .ui-lib-side-nav { width: calc(var(--ui-lib-rem) * 12.5); }
+  .ui-lib-side-nav__item { padding: 0 var(--ui-lib-space-3); }
+  .ui-lib-side-nav__item--active-primary,
+  .ui-lib-side-nav__item--active-secondary { padding: 0 var(--ui-lib-space-2); }
+  .ui-lib-side-nav__label { font-size: var(--ui-lib-font-size-sm); }
+  .ui-lib-layout-shell__content { padding-right: var(--ui-lib-space-4); }
+}
+
+/* ---------- 本文 1080px 未満 ---------- */
+/* コンテンツカード: メタ情報（受講状況・期限など）を2行目へ落として、
+   タイトル（1fr）が潰れないようにする */
+html.gp-lt-1080 .ui-lib-contents-card,
+html.gp-lt-1080 .ui-lib-contents-card--layout-row-meta-action {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "left main actions"
+    "meta meta meta"
+    "details details details";
+  align-items: center;
+  row-gap: var(--ui-lib-space-3);
+}
+html.gp-lt-1080 .ui-lib-contents-card__meta--cols,
+html.gp-lt-1080 .ui-lib-contents-card--meta-learning .ui-lib-contents-card__meta--cols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--ui-lib-space-5);
+  row-gap: var(--ui-lib-space-2);
+}
+html.gp-lt-1080 .ui-lib-contents-card__meta-col { min-width: calc(var(--ui-lib-rem) * 7); }
+html.gp-lt-1080 .ui-lib-contents-card__meta-col--empty { display: none; }
+
+/* 組織の学習履歴: ランキングとドーナツを縦に */
+html.gp-lt-1080 .ui-lib-org-learning-summary {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-lib-space-5);
+}
+
+/* ---------- 本文 900px 未満 ---------- */
+html.gp-lt-900 .ui-lib-card-grid,
+html.gp-lt-900 .ui-lib-learning-highlight__track {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* アンケート結果: 選択肢リストとグラフを縦に */
+html.gp-lt-900 .ui-lib-question-result-card__body {
+  flex-direction: column;
+  align-items: stretch;
+  padding-left: 0;
+}
+html.gp-lt-900 .ui-lib-question-result-card__choices,
+html.gp-lt-900 .ui-lib-question-result-card__chart {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+/* 研修詳細のメタ情報が細く潰れないように */
+html.gp-lt-900 .ui-lib-seminar-detail__meta { gap: var(--ui-lib-space-5); }
+html.gp-lt-900 .ui-lib-seminar-detail__meta-item { min-width: calc(var(--ui-lib-rem) * 8); }
+
+/* ---------- 本文 720px 未満 ---------- */
+html.gp-lt-720 .ui-lib-section-split {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--ui-lib-space-4);
+}
+html.gp-lt-720 .ui-lib-org-learning-summary__category-wrap {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--ui-lib-space-5);
+  justify-items: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+html.gp-lt-720 .ui-lib-org-learning-summary__donut { justify-self: center; }
+html.gp-lt-720 .ui-lib-org-learning-summary__ranking { padding-left: 0; }
+html.gp-lt-720 .ui-lib-org-learning-summary__ranking-item { max-width: none; }
+
+/* コンテンツカード: 操作ボタンも2行目へ */
+html.gp-lt-720 .ui-lib-contents-card,
+html.gp-lt-720 .ui-lib-contents-card--layout-row-meta-action {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "left main"
+    "meta meta"
+    "actions actions"
+    "details details";
+}
+html.gp-lt-720 .ui-lib-contents-card__actions { justify-content: flex-start; }
+
+/* ---------- 本文 560px 未満 ---------- */
+html.gp-lt-560 .ui-lib-card-grid,
+html.gp-lt-560 .ui-lib-learning-highlight__track {
+  grid-template-columns: minmax(0, 1fr);
+}
+html.gp-lt-560 .ui-lib-button-square { max-width: none; }
+html.gp-lt-560 .ui-lib-key-value-list__row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-lib-space-1);
+}
+html.gp-lt-560 .ui-lib-learning-status-summary__body {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ui-lib-space-5);
+}
+html.gp-lt-560 .ui-lib-learning-status-summary__legend { width: 100%; }
+html.gp-lt-560 .ui-lib-horizontal-bar-graph__item {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--ui-lib-space-1);
+}
+html.gp-lt-560 .ui-lib-field--inline { flex-direction: column; align-items: stretch; }
+html.gp-lt-560 .ui-lib-field--inline .ui-lib-field__label-row { width: auto; margin-top: 0; }
+
+/* ---------- 最終防衛線: 本文 480px 未満は横スクロールに逃がす ----------
+   ここまで来ると段組み解除だけでは文字が潰れるため、本文の最低幅を確保して
+   （＝縦積みは絶対に起こさない）はみ出した分は横スクロールさせる。 */
+html.gp-lt-480 #gp-main-content { overflow-x: auto; }
+html.gp-lt-480 #gp-main-content > * { min-width: calc(var(--ui-lib-rem) * 28); }
